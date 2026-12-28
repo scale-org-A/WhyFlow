@@ -1,0 +1,10 @@
+Test,P-Value,Significance
+WhyFlow Quiz Correct Answers vs CodeQL Quiz (t-test),0.00805823032982928,True
+WhyFlow Quiz Empty Answers vs CodeQL Quiz (t-test),0.0007711816978559005,True
+WhyFlow Quiz Partial Answers vs CodeQL Quiz (t-test),0.6315710958505012,False
+WhyFlow Quiz Correct Answers vs CodeQL Quiz (U-test),0.012508182395807386,True
+WhyFlow Quiz Empty Answers vs CodeQL Quiz (U-test),0.003094040268434315,True
+WhyFlow Quiz Partial Answers vs CodeQL Quiz (U-test),1.0,False
+WhyFlow Quiz Correct Answers vs CodeQL Quiz (paired t-test),0.0029361186049124315,True
+WhyFlow Quiz Empty Answers vs CodeQL Quiz (paired t-test),0.0014592808522355808,True
+WhyFlow Quiz Partial Answers vs CodeQL Quiz (paired t-test),0.700733983914515,False

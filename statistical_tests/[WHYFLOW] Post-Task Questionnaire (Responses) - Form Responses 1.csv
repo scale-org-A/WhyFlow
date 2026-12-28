@@ -1,0 +1,27 @@
+ID,Tool,Mental Demand,Hurriedness,Perceived Success,Effort,Stress
+2,CodeQL,7,7,3,6,6
+3,CodeQL,5,6,5,6,5
+4,CodeQL,6,7,2,7,7
+5,CodeQL,6,7,3,7,5
+6,CodeQL,5,6,3,5,3
+7,CodeQL,6,7,3,7,4
+9,CodeQL,7,7,3,7,7
+8,CodeQL,6,6,3,5,4
+10,CodeQL,7,7,3,6,6
+11,CodeQL,7,6,3,6,5
+12,CodeQL,5,3,3,5,5
+1,CodeQL,4,5,3,6,5
+2,WhyFlow,2,1,7,2,2
+3,WhyFlow,4,4,6,5,4
+4,WhyFlow,1,2,7,2,1
+5,WhyFlow,2,2,6,1,1
+6,WhyFlow,3,4,7,2,1
+7,WhyFlow,4,4,7,3,3
+9,WhyFlow,3,2,6,3,3
+8,WhyFlow,3,2,6,3,2
+10,WhyFlow,5,4,5,3,2
+11,WhyFlow,5,3,6,2,3
+12,WhyFlow,4,3,5,5,3
+1,WhyFlow,3,3,6,4,3
+,,5.916666667,6.166666667,3.083333333,6.083333333,5.166666667
+,,3.25,2.833333333,6.166666667,2.916666667,2.333333333

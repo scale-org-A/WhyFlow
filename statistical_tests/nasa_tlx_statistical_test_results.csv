@@ -1,0 +1,16 @@
+Test,P-Value,Significance
+Mental Demand (t-test),6.480324407146917e-06,True
+Hurriedness (t-test),2.468691102801784e-07,True
+Perceived Success (t-test),2.506799701803114e-10,True
+Effort (t-test),1.876294317956913e-07,True
+Stress (t-test),2.202523615307493e-06,True
+Mental Demand (U-test),0.00014263481223397267,True
+Hurriedness (U-test),0.00010697482150111533,True
+Perceived Success (U-test),1.9199077919631414e-05,True
+Effort (U-test),5.9083556916796354e-05,True
+Stress (U-test),8.579434243034822e-05,True
+Mental Demand (paired t-test),7.018310584753382e-05,True
+Hurriedness (paired t-test),3.373433980169684e-05,True
+Perceived Success (paired t-test),8.538258193358558e-07,True
+Effort (paired t-test),4.643505450614249e-05,True
+Stress (paired t-test),4.9055478273942705e-05,True

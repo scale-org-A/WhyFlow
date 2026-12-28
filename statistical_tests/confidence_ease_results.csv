@@ -1,0 +1,7 @@
+Test,p-value,Threshold,Significant
+Confidence Scores (t-test),6.853223710350884e-07,0.05,1.0
+Ease of Use Scores (t-test),3.658291542457204e-06,0.05,True
+Confidence Scores (U-test),0.00010615459730346667,0.05,True
+Ease of Use Scores (U-test),0.0001677945288301659,0.05,True
+Confidence Scores (paired t-test),0.00023456391299721876,0.05,True
+Ease of Use Scores (paired t-test),0.0005182068258184696,0.05,True

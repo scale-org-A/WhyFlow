@@ -1,0 +1,16 @@
+/* 
+  The aim of this Datalog query is to flag branch points in the dataflow graph—nodes from which the flow
+  diverges into two or more downstream targets. Using the raw three‐arity edge(id, src, dst) input, we
+  declare branch(n) for each n such that the number of facts of the form edge(_, n, _) exceeds one. In
+  this way, every node whose out‐degree is greater than one is identified as a branch point, highlighting
+  where the dataflow forks into multiple paths.
+*/
+.decl edge(id: number, src: number, dst: number)
+.input  edge
+
+.decl branch(n: number)
+branch(n) :-
+    edge(_, n, _),             
+    c = count : edge(_, n, _), 
+    c > 1.                     
+.output branch

@@ -1,0 +1,62 @@
+/* 
+   The aim of this query is to flag “hotspots,” which are nodes that are both busier than average 
+   and have more outgoing flows than incoming flows. A node x is a hotspot if either of these 
+   two conditions holds:
+     1- indeg(x) > indeg_mean  &&  outdeg(x) > indeg(x)
+        (the node’s in‑degree exceeds the overall average and its out‑degree even exceeds its own in‑degree)
+     2- outdeg(x) > outdeg_mean &&  outdeg(x) > indeg(x)
+        (the node’s out‑degree exceeds the overall average and again exceeds its in‑degree)
+
+    This query does not depend on the precomputed frequencies and frequencies_means facts as they are calculated in the query.
+*/
+.decl node(id: number)
+.input  node
+
+.decl edge(src: number, dst: number)
+.input  edge
+
+.decl inCount(id: number, c: number)
+inCount(id, c) :-
+    node(id),
+    c = count : edge(_, id).
+
+.decl outCount(id: number, c: number)
+outCount(id, c) :-
+    node(id),
+    c = count : edge(id, _).
+
+.decl frequencies(id: number, indeg: number, outdeg: number)
+frequencies(id, indeg, outdeg) :-
+    inCount(id, indeg),
+    outCount(id, outdeg).
+
+.decl sumIndeg(total: number)
+sumIndeg(total) :-
+    total = sum i : frequencies(_, i, _).
+
+.decl sumOutdeg(total: number)
+sumOutdeg(total) :-
+    total = sum o : frequencies(_, _, o).
+
+.decl cntFreqs(n: number)
+cntFreqs(n) :-
+    n = count : frequencies(_, _, _).
+
+.decl meanIndeg(m: float)
+meanIndeg(m) :-
+    sumIndeg(s),
+    cntFreqs(c),
+    m = to_float(s) / to_float(c).
+
+.decl meanOutdeg(m: float)
+meanOutdeg(m) :-
+    sumOutdeg(s),
+    cntFreqs(c),
+    m = to_float(s) / to_float(c).
+
+.decl hotspot(id: number)
+.output hotspot
+hotspot(x) :-
+    frequencies(x, indeg, outdeg),
+    meanIndeg(mi), to_float(indeg) > mi,
+    meanOutdeg(mo), to_float(outdeg) > mo.

@@ -1,0 +1,17 @@
+Question,Task,Correct/Partial,Empty
+WhyFlow,Task 1,6,0
+WhyFlow,Task 2,6,0
+WhyNotFlow,Task 1,5,0
+WhyNotFlow,Task 2,6,0
+AffectedSinks,Task 1,"2 fully, 4 partial",0
+AffectedSinks,Task 2,"3 fully, 3 partial",0
+DivergentSinks,Task 1,6,0
+DivergentSinks,Task 2,6,0
+DivergentSources,Task 1,4,0
+DivergentSources,Task 2,3,0
+GlobalImpact,Task 1,4,0
+GlobalImpact,Task 2,5,0
+# of pass-through points,Task 1,6,0
+# of pass-through points,Task 2,4,1
+# of data flow paths,Task 1,6,0
+# of data flow paths,Task 2,4,1

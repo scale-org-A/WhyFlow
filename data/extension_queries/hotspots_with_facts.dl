@@ -1,0 +1,23 @@
+/* 
+   The aim of this query is to flag “hotspots,” which are nodes that are both busier than average 
+   and have more outgoing flows than incoming flows. A node x is a hotspot if either of these 
+   two conditions holds:
+     1- indeg(x) > indeg_mean  &&  outdeg(x) > indeg(x)
+        (the node’s in‑degree exceeds the overall average and its out‑degree even exceeds its own in‑degree)
+     2- outdeg(x) > outdeg_mean &&  outdeg(x) > indeg(x)
+        (the node’s out‑degree exceeds the overall average and again exceeds its in‑degree)
+*/
+.decl node(id:float)
+.input node
+
+.decl frequencies(id:float, indeg:float, outdeg:float)
+.input frequencies
+
+.decl frequencies_means(indeg_mean:float, outdeg_mean:float)
+.input frequencies_means
+
+.decl hotspots(id:float)
+.output hotspots
+
+hotspots(x) :- node(x), frequencies(x, indeg, outdeg), frequencies_means(indeg_mean, outdeg_mean), indeg > indeg_mean, outdeg > indeg.
+hotspots(x) :- node(x), frequencies(x, indeg, outdeg), frequencies_means(indeg_mean, outdeg_mean), outdeg > outdeg_mean, outdeg > indeg.

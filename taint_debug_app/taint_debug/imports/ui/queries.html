@@ -1,0 +1,315 @@
+<template name="queries">
+  <style>
+    .query-container {
+      padding: 20px;
+      background-color: #f5f5f5;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .query-header {
+      font-size: 1.8em;
+      color: #007BFF;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .query-box {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      transition: box-shadow 0.3s;
+    }
+    .query-box:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .query-box h3 {
+      font-size: 1.25em;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .query-box label {
+      font-weight: bold;
+      color: #666;
+    }
+    .query-box select {
+      padding: 8px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-right: 20px;
+    }
+    .query-icon {
+      font-size: 1.2em;
+      color: #007BFF;
+    }
+    .query-button {
+      background-color: #007BFF; /* A nice blue background */
+      color: #FFFFFF; /* White text for contrast */
+      border: none; /* Remove default border */
+      border-radius: 5px; /* Rounded corners */
+      padding: 10px 15px; /* Some padding for a better look */
+      font-size: 1em; /* Slightly larger text */
+      cursor: pointer; /* Show a pointer cursor on hover */
+      transition: background-color 0.3s, box-shadow 0.3s; /* Smooth transitions */
+    }
+
+    .query-button:hover {
+      background-color: #0056b3; /* A darker shade of blue on hover */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* Add a subtle shadow on hover */
+    }
+
+    .query-button:active {
+      background-color: #004080; /* Even darker shade when clicked */
+    }
+  </style>
+
+  <div class="query-container">
+    <div class="query-header">
+      <span class="query-icon">🔍</span>
+      <h1>Query Options</h1>
+    </div>
+
+
+    <!-- Dynamic Queries Based on Query Type -->
+    {{#each queries}}
+      {{#if (eq queryType "why_node_pair")}}
+        <div class="query-box" data-query="why_node_pair">
+          <h3>{{description}}</h3>
+          <label for="src-{{@index}}">Source Node:</label>
+          <select id="src-{{@index}}" class="src-dropdown">
+            {{#each whySources}}
+              <option value="{{id}}">{{id}} - {{description}}</option>
+            {{/each}}
+          </select>
+          <span>to</span>
+          <label for="sink-{{@index}}">Sink Node:</label>
+          <select id="sink-{{@index}}" class="sink-dropdown">
+            {{#each whySinks}}
+              <option value="{{id}}">{{id}} - {{description}}</option>
+            {{/each}}
+          </select>
+          <p>Identifies APIs that contribute to the existance of a specific flow.</p>
+          <button class="query-button" 
+            data-query-type="{{queryType}}" 
+            data-src-dropdown-id="src-{{@index}}" 
+            data-sink-dropdown-id="sink-{{@index}}" 
+            data-second-src-dropdown-id="second-src-{{@index}}" 
+            data-second-sink-dropdown-id="second-sink-{{@index}}" 
+            data-api-dropdown-id="api-{{@index}}">
+            Run Query
+          </button>
+  
+        </div>
+      {{/if}}
+
+      {{#if (eq queryType "whynot_node_pairs")}}
+        <div class="query-box" data-query="whynot_node_pairs">
+          <h3>{{description}}</h3>
+          <label for="src-{{@index}}">Source Node:</label>
+          <select id="src-{{@index}}" class="src-dropdown">
+            {{#each whyNotSources}}
+              <option value="{{id}}">{{id}} - {{description}}</option>
+            {{/each}}
+          </select>
+          <span>to</span>
+          <label for="sink-{{@index}}">Sink Node:</label>
+          <select id="sink-{{@index}}" class="sink-dropdown">
+            {{#each whyNotSinks}}
+              <option value="{{id}}">{{id}} - {{description}}</option>
+            {{/each}}
+          </select>
+          <p>Identifies APIs that act as sanitizers in certain flows.</p>
+          <button class="query-button" 
+            data-query-type="{{queryType}}" 
+            data-src-dropdown-id="src-{{@index}}" 
+            data-sink-dropdown-id="sink-{{@index}}" 
+            data-second-src-dropdown-id="second-src-{{@index}}" 
+            data-second-sink-dropdown-id="second-sink-{{@index}}" 
+            data-api-dropdown-id="api-{{@index}}">
+            Run Query
+          </button>
+        </div>
+      {{/if}}
+
+      {{#if (eq queryType "sinks_affected")}}
+        <div class="query-box" data-query="sinks_affected">
+          <h3>{{description}}</h3>
+          <label for="api-{{@index}}">API:</label>
+          <select id="api-{{@index}}" class="api-dropdown">
+            {{#each apis}}
+              <option value="{{libId}}">{{libId}} - {{name}}</option>
+            {{/each}}
+          </select>
+          <span>to act as a sanitizer starting from</span>
+          <label for="src-{{@index}}">Source Node:</label>
+          <select id="src-{{@index}}" class="src-dropdown">
+            {{#each whySources}}
+              <option value="{{id}}">{{id}} - {{description}}</option>
+            {{/each}}
+          </select>
+          <p>Identifies sinks that can be affected by the removal specific API.</p>
+          <button class="query-button" 
+            data-query-type="{{queryType}}" 
+            data-src-dropdown-id="src-{{@index}}" 
+            data-sink-dropdown-id="sink-{{@index}}" 
+            data-second-src-dropdown-id="second-src-{{@index}}" 
+            data-second-sink-dropdown-id="second-sink-{{@index}}" 
+            data-api-dropdown-id="api-{{@index}}">
+            Run Query
+          </button>
+        </div>
+      {{/if}}
+
+      {{#if (eq queryType "divergent_sinks")}}
+      <div class="query-box" data-query="common_paths">
+        <h3>{{description}}</h3>
+        <label for="src-{{@index}}">Source Node:</label>
+        <select id="src-{{@index}}" class="src-dropdown">
+          {{#each whySources}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <span>to</span>
+        <label for="sink-{{@index}}">First Sink Node:</label>
+        <select id="sink-{{@index}}" class="sink-dropdown">
+          {{#each whySinks}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <span>and</span>
+        <span>to</span>
+        <label for="second-sink-{{@index}}">Second Sink Node:</label>
+        <select id="second-sink-{{@index}}" class="second-sink-dropdown">
+          {{#each whySinks}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <p>Identifies common subpaths and APIs between two flows.</p>
+        <button class="query-button" 
+          data-query-type="{{queryType}}" 
+          data-src-dropdown-id="src-{{@index}}" 
+          data-sink-dropdown-id="sink-{{@index}}" 
+          data-second-src-dropdown-id="second-src-{{@index}}" 
+          data-second-sink-dropdown-id="second-sink-{{@index}}" 
+          data-api-dropdown-id="api-{{@index}}">
+          Run Query
+        </button>
+      </div>
+      {{/if}}
+
+      {{#if (eq queryType "divergent_sources")}}
+      <div class="query-box" data-query="divergent_sources">
+        <h3>{{description}}</h3>
+        <span>From</span>
+        <label for="sink-{{@index}}">Sink Node:</label>
+        <select id="sink-{{@index}}" class="sink-dropdown">
+          {{#each allSinks}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <span>to</span>
+        <label for="src-{{@index}}">First Source Node:</label>
+        <select id="src-{{@index}}" class="src-dropdown">
+          {{#each divergentSources}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+      
+        <span>and</span>
+        <label for="second-src-{{@index}}">Second Source Node:</label>
+        <select id="second-src-{{@index}}" class="second-src-dropdown">
+          {{#each divergentSources}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <p>Identifies common subpaths and APIs between two flows.</p>
+        <button class="query-button" 
+          data-query-type="{{queryType}}" 
+          data-src-dropdown-id="src-{{@index}}" 
+          data-sink-dropdown-id="sink-{{@index}}" 
+          data-second-src-dropdown-id="second-src-{{@index}}" 
+          data-second-sink-dropdown-id="second-sink-{{@index}}" 
+          data-api-dropdown-id="api-{{@index}}">
+          Run Query
+        </button>
+      </div>
+      {{/if}}
+
+      {{#if (eq queryType "global_impact")}}
+        <div class="query-box" data-query="global_impact">
+          <h3>{{description}}</h3>
+          <label for="src-{{@index}}">Source Node:</label>
+          <select id="src-{{@index}}" class="src-dropdown">
+            {{#each whySources}}
+              <option value="{{id}}">{{id}} - {{description}}</option>
+            {{/each}}
+          </select>
+          <span>to</span>
+          <label for="sink-{{@index}}">Sink Node:</label>
+          <select id="sink-{{@index}}" class="sink-dropdown">
+            {{#each whySinks}}
+              <option value="{{id}}">{{id}} - {{description}}</option>
+            {{/each}}
+          </select>
+          <p>Rank APIs by frequency across all flows.</p>
+          <button class="query-button" 
+            data-query-type="{{queryType}}" 
+            data-src-dropdown-id="src-{{@index}}" 
+            data-sink-dropdown-id="sink-{{@index}}" 
+            data-second-src-dropdown-id="second-src-{{@index}}" 
+            data-second-sink-dropdown-id="second-sink-{{@index}}" 
+            data-api-dropdown-id="api-{{@index}}">
+            Run Query
+          </button>
+        </div>
+      {{/if}}
+
+      {{#if (eq queryType "common_paths")}}
+      <div class="query-box" data-query="common_paths">
+        <h3>{{description}}</h3>
+        <label for="src-{{@index}}">First Source Node:</label>
+        <select id="src-{{@index}}" class="src-dropdown">
+          {{#each whySources}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <span>to</span>
+        <label for="sink-{{@index}}">First Sink Node:</label>
+        <select id="sink-{{@index}}" class="sink-dropdown">
+          {{#each whySinks}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <span>and</span>
+        <label for="second-src-{{@index}}">Second Source Node:</label>
+        <select id="second-src-{{@index}}" class="second-src-dropdown">
+          {{#each secondPairSources}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <span>to</span>
+        <label for="second-sink-{{@index}}">Second Sink Node:</label>
+        <select id="second-sink-{{@index}}" class="second-sink-dropdown">
+          {{#each secondPairSinks}}
+            <option value="{{id}}">{{id}} - {{description}}</option>
+          {{/each}}
+        </select>
+        <p>Identifies common subpaths and APIs between two flows.</p>
+        <button class="query-button" 
+          data-query-type="{{queryType}}" 
+          data-src-dropdown-id="src-{{@index}}" 
+          data-sink-dropdown-id="sink-{{@index}}" 
+          data-second-src-dropdown-id="second-src-{{@index}}" 
+          data-second-sink-dropdown-id="second-sink-{{@index}}" 
+          data-api-dropdown-id="api-{{@index}}">
+          Run Query
+        </button>
+      </div>
+      {{/if}}
+    {{/each}}
+  </div>
+</template>

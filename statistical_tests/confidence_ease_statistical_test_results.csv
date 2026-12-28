@@ -1,0 +1,7 @@
+Test,P-Value,Significance
+Confidence Scores (t-test),,"(np.float64(nan), 0.05, np.False_)"
+Ease of Use Scores (t-test),,"(np.float64(nan), 0.05, np.False_)"
+Confidence Scores (U-test),1.0,"(np.float64(1.0), 0.05, np.False_)"
+Ease of Use Scores (U-test),1.0,"(np.float64(1.0), 0.05, np.False_)"
+Confidence Scores (paired t-test),,"(np.float64(nan), 0.05, np.False_)"
+Ease of Use Scores (paired t-test),,"(np.float64(nan), 0.05, np.False_)"
